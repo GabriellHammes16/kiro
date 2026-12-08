@@ -140,7 +140,7 @@ body.saving { cursor:progress; }
   --raio-controle:10px; --raio-card:16px; --raio-pilula:999px;
   --fs-legenda:calc(12px * var(--escala-interface, 1)); --fs-secundario:calc(13px * var(--escala-interface, 1)); --fs-interface:calc(14px * var(--escala-interface, 1)); --fs-destaque:calc(16px * var(--escala-interface, 1)); --fs-titulo:calc(20px * var(--escala-interface, 1)); --fs-pagina:calc(32px * var(--escala-interface, 1));
   --alt-p:28px; --alt-m:36px; --alt-g:44px;
-  --leitura:620px;
+  --leitura:clamp(620px, 62vw, 980px);
 
   /* Movimento: um vocabulário só de tempos e curva. */
   --rapido:120ms; --medio:180ms; --lento:260ms; --curva:cubic-bezier(.2,.8,.2,1);
