@@ -1516,15 +1516,15 @@ div.fluxo-editor { overflow:auto; }
 :is(.doc-corpo, .fluxo-editor) .cm-editor .md-imagem:hover .md-alca, :is(.doc-corpo, .fluxo-editor) .cm-editor .md-imagem.redimensionando .md-alca { opacity:1; }
 :is(.doc-corpo, .fluxo-editor) .cm-editor .md-imagem:hover, :is(.doc-corpo, .fluxo-editor) .cm-editor .md-imagem.redimensionando { outline:1px solid color-mix(in srgb, var(--acento) 45%, transparent); outline-offset:2px; }
 :is(.doc-corpo, .fluxo-editor) .cm-editor .md-imagem.redimensionando { user-select:none; }
-:is(.doc-corpo, .fluxo-editor) .cm-editor .math-bloco { display:block; margin:0 0 14px; padding:6px 0; overflow-x:auto; overflow-y:hidden; }
+:is(.doc-corpo, .fluxo-editor) .cm-editor .math-bloco { display:block; margin:0; padding:6px 0 20px; overflow-x:auto; overflow-y:hidden; }
 :is(.doc-corpo, .fluxo-editor) .cm-editor .math-bloco .katex-display { margin:0; }
 /* Bloco de código no editor: a caixa é desenhada nas próprias linhas (abertura, corpo e fechamento),
    então continua inteira com o cursor na cerca, quando o texto da cerca aparece. */
 :is(.doc-corpo, .fluxo-editor) .cm-line.ed-codigo-bloco { padding:0 14px; border-inline:1px solid var(--line); font-size:.88em; line-height:1.65; }
-:is(.doc-corpo, .fluxo-editor) .cm-line.ed-codigo-inicio { margin-top:6px; border-top:1px solid var(--line); border-radius:var(--raio-card) var(--raio-card) 0 0; background:var(--panel-raised); }
-:is(.doc-corpo, .fluxo-editor) .cm-line.ed-codigo-fim { margin-bottom:6px; padding-bottom:4px; border-bottom:1px solid var(--line); border-radius:0 0 var(--raio-card) var(--raio-card); }
+:is(.doc-corpo, .fluxo-editor) .cm-line.ed-codigo-inicio { padding-top:6px; border-top:1px solid var(--line); border-radius:var(--raio-card) var(--raio-card) 0 0; background:var(--panel-raised); }
+:is(.doc-corpo, .fluxo-editor) .cm-line.ed-codigo-fim { padding-bottom:10px; border-bottom:1px solid var(--line); border-radius:0 0 var(--raio-card) var(--raio-card); }
 :is(.doc-corpo, .fluxo-editor) .cm-line.ed-codigo-inicio + .cm-line.ed-codigo-bloco { padding-top:8px; }
-:is(.doc-corpo, .fluxo-editor) .cm-editor .code-area-cabecalho { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:6px; padding:5px 8px 5px 14px; background:var(--panel-raised); border:1px solid var(--line); border-radius:var(--raio-card) var(--raio-card) 0 0; font-family:var(--fonte-interface); line-height:1.4; }
+:is(.doc-corpo, .fluxo-editor) .cm-editor .code-area-cabecalho { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:11px 8px 5px 14px; background:var(--panel-raised); border:1px solid var(--line); border-radius:var(--raio-card) var(--raio-card) 0 0; font-family:var(--fonte-interface); line-height:1.4; }
 /* O cabeçalho é um bloco à parte (não uma linha): o corpo logo abaixo começa com um respiro. */
 :is(.doc-corpo, .fluxo-editor) .cm-editor .code-area-cabecalho + .cm-line.ed-codigo-bloco { padding-top:8px; }
 :is(.doc-corpo, .fluxo-editor) .cm-editor .code-lang { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:1px; font-weight:600; }
@@ -1532,8 +1532,8 @@ div.fluxo-editor { overflow:auto; }
 :is(.doc-corpo, .fluxo-editor) .cm-editor .md-destaque { border-left-color:var(--acento); }
 :is(.doc-corpo, .fluxo-editor) .cm-editor .md-destaque-tipo { display:block; font-size:12px; text-transform:uppercase; letter-spacing:1px; color:var(--accent-text); font-weight:600; margin-bottom:5px; }
 :is(.doc-corpo, .fluxo-editor) .cm-editor .md-comentario { color:var(--text-disabled); font-style:italic; }
-:is(.doc-corpo, .fluxo-editor) .cm-editor .ed-plugin { cursor:pointer; }
-:is(.doc-corpo, .fluxo-editor) .cm-editor .ed-plugin .plugin-bloco { margin:0 0 14px; cursor:auto; }
+:is(.doc-corpo, .fluxo-editor) .cm-editor .ed-plugin { display:block; cursor:pointer; padding-bottom:14px; }
+:is(.doc-corpo, .fluxo-editor) .cm-editor .ed-plugin .plugin-bloco { margin:0; cursor:auto; }
 /* O tema padrão do CodeMirror põe monospace no .cm-scroller: o texto da nota usa a fonte da leitura. */
 :is(.doc-corpo, .fluxo-editor) .cm-scroller { font-family:inherit; line-height:inherit; }
 

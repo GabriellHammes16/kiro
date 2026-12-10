@@ -195,3 +195,15 @@ test('definirTexto externo zera o histórico: desfazer não reinsere texto velho
   C.undo({ state: v, dispatch: tr => { v = tr.state; } });
   assert.match(v.doc.toString(), /SECRET/);
 });
+
+// O CodeMirror mede a altura da caixa de cada linha e de cada bloco desenhado, mas não a margem
+// em volta: com margem, o mapa de alturas fica mais curto que a tela e o clique cai na linha errada
+// — quanto mais blocos acima, maior o desvio. O respiro tem de ser padding.
+test('nem as linhas nem os blocos desenhados do editor usam margem', () => {
+  const css = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'styles.css'), 'utf8');
+  const comMargem = [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)]
+    .filter(([, seletor, corpo]) => /\.cm-line|\.code-area-cabecalho|\.math-bloco|\.ed-plugin\s*\{/.test(seletor)
+      && /(^|[;\s])margin(-top|-bottom)?\s*:\s*(?!0[;\s]|0$)/.test(corpo))
+    .map(([, seletor]) => seletor.trim());
+  assert.deepEqual(comMargem, []);
+});
