@@ -3961,7 +3961,9 @@ function menuDaNota() {
       { rotulo: t('Riscado'), icone: 'S', acao: a => envolver(a, '~~') },
       { rotulo: t('Realce'), icone: icone('realce'), acao: a => envolver(a, '==') },
       { separador: true },
-      { rotulo: t('Código'), icone: icone('codigo'), acao: a => envolver(a, '`') },
+      // Crase em volta de várias linhas vira um código em linha que atravessa a nota, uma caixa por linha:
+      // com mais de uma linha o que a pessoa quer é a área de código.
+      { rotulo: t('Código'), icone: icone('codigo'), acao: a => (a.value.slice(a.selectionStart, a.selectionEnd).includes('\n') ? areaDeCodigo(a) : envolver(a, '`')) },
       { rotulo: t('Área de código'), icone: icone('codigo-bloco'), acao: areaDeCodigo },
       { rotulo: t('Equação'), icone: 'Σ', acao: a => envolver(a, '$') },
       { rotulo: t('Comentário'), icone: icone('comentario'), acao: a => envolver(a, '%%') },
